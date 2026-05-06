@@ -1,0 +1,30 @@
+{
+	"name": "Folha de eventos 1",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Toque",
+					"sid": 724965849167602,
+					"parameters": {
+						"object": "Sprite3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 371349030153373,
+					"parameters": {
+						"layout": "TelaJogo"
+					}
+				}
+			],
+			"sid": 440174152634103
+		}
+	],
+	"sid": 430214409307268
+}

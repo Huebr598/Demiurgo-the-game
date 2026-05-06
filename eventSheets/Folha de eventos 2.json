@@ -1,0 +1,197 @@
+{
+	"name": "Folha de eventos 2",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "Pontos",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 201376504862900
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 419301484093473,
+					"parameters": {
+						"interval-seconds": "random(0.4,1)"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 140122953138954,
+					"parameters": {
+						"object-to-create": "Sprite8",
+						"layer": "0",
+						"x": "random(80,1000)",
+						"y": "-70",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				}
+			],
+			"sid": 647314921928278
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Sprite5",
+					"sid": 205300909820661,
+					"parameters": {
+						"object": "Sprite8"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Sprite8",
+					"sid": 924674955028893
+				},
+				{
+					"id": "add-to-eventvar",
+					"objectClass": "System",
+					"sid": 505673389511305,
+					"parameters": {
+						"variable": "Pontos",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 743387123570675
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 680798609272749
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "Texto",
+					"sid": 562020829259685,
+					"parameters": {
+						"text": "Pontos"
+					}
+				}
+			],
+			"sid": 134847376841485
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-touching-object",
+					"objectClass": "Toque",
+					"sid": 264463580146010,
+					"parameters": {
+						"object": "direita"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Sprite5",
+					"sid": 120723252989918,
+					"behaviorType": "Plataforma",
+					"parameters": {
+						"control": "right"
+					}
+				}
+			],
+			"sid": 640354354208380
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-touching-object",
+					"objectClass": "Toque",
+					"sid": 757516750578746,
+					"parameters": {
+						"object": "esquerda"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Sprite5",
+					"sid": 772242437573195,
+					"behaviorType": "Plataforma",
+					"parameters": {
+						"control": "left"
+					}
+				}
+			],
+			"sid": 747771652845650
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-collision-with-another-object",
+					"objectClass": "Sprite4",
+					"sid": 847227119191903,
+					"parameters": {
+						"object": "Sprite8"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Sprite8",
+					"sid": 363289600081029
+				},
+				{
+					"id": "destroy",
+					"objectClass": "Sprite5",
+					"sid": 954344975401068
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 870671384594276,
+					"parameters": {
+						"seconds": "2",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "reset-eventvar",
+					"objectClass": "System",
+					"sid": 317323432800624,
+					"parameters": {
+						"variable": "Pontos"
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 375963828564009,
+					"parameters": {
+						"layout": "TelaMenu"
+					}
+				}
+			],
+			"sid": 564045869431351
+		}
+	],
+	"sid": 611235909823033
+}
